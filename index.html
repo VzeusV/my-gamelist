@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+  content="width=device-width, initial-scale=1.0">
+
+  <title>Game Tracker</title>
+
+  <link rel="stylesheet"
+  href="style.css">
+
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <a href="perfil.html"
+    class="btn-perfil">
+
+      <i class="fa-solid fa-user"></i>
+
+    </a>
+
+    <button class="btn-add"
+    onclick="abrirModal()">
+
+      +
+
+    </button>
+
+    <div id="modal"
+    class="modal">
+
+      <div class="modal-conteudo">
+
+        <h2>
+          Adicionar Game
+        </h2>
+
+        <input
+        type="text"
+        id="nome"
+        placeholder="Nome do game">
+
+        <select id="plataforma">
+
+          <option>PSP</option>
+
+          <option>PS1</option>
+          <option>PS2</option>
+          <option>PS3</option>
+          <option>PS4</option>
+          <option>PS5</option>
+
+          <option>Xbox</option>
+          <option>Xbox 360</option>
+          <option>Xbox One</option>
+
+          <option>GBA</option>
+          <option>DS</option>
+          <option>3DS</option>
+
+          <option>Switch</option>
+
+          <option>PC</option>
+
+        </select>
+
+        <select id="status">
+
+          <option>
+            Em progresso
+          </option>
+
+          <option>
+            Concluído
+          </option>
+
+          <option>
+            Platinado
+          </option>
+
+          <option>
+            Abandonado
+          </option>
+
+        </select>
+
+        <input
+        type="file"
+        id="capa">
+
+        <button onclick="adicionarGame()">
+
+          Salvar
+
+        </button>
+
+        <button onclick="fecharModal()">
+
+          Fechar
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="filtros">
+
+      <input
+      type="text"
+      id="pesquisa"
+      placeholder="Pesquisar game..."
+      oninput="carregarGames()">
+
+      <select
+      id="filtro-plataforma"
+      onchange="carregarGames()">
+
+        <option value="">
+          Todas plataformas
+        </option>
+
+        <option>PSP</option>
+
+        <option>PS1</option>
+        <option>PS2</option>
+        <option>PS3</option>
+        <option>PS4</option>
+        <option>PS5</option>
+
+        <option>Xbox</option>
+        <option>Xbox 360</option>
+        <option>Xbox One</option>
+
+        <option>GBA</option>
+        <option>DS</option>
+        <option>3DS</option>
+
+        <option>Switch</option>
+
+        <option>PC</option>
+
+      </select>
+
+      <select
+      id="filtro-status"
+      onchange="carregarGames()">
+
+        <option value="">
+          Todos status
+        </option>
+
+        <option>
+          Concluído
+        </option>
+
+        <option>
+          Em progresso
+        </option>
+
+        <option>
+          Platinado
+        </option>
+
+        <option>
+          Abandonado
+        </option>
+
+      </select>
+
+    </div>
+
+    <div id="lista-games"
+    class="lista-games">
+
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
